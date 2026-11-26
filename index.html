@@ -490,6 +490,23 @@
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       nav { display: none; }
     }
+
+    .hero { background: #152d22; }
+    .hero h1, .nursery h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.035em; }
+    .hero h1 { font-size: clamp(2.45rem, 5.2vw, 4.65rem); line-height: 1.04; }
+    .hero-photo, .nursery-photo { margin: 0; }
+    .hero-photo img, .nursery-photo img { display: block; width: 100%; object-fit: cover; }
+    .hero-photo img { height: clamp(20rem, 40vw, 33rem); object-position: center 45%; border-radius: 6px; }
+    .nursery { background: #f3efe4; }
+    .nursery-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(1.5rem, 6vw, 5rem); align-items: center; }
+    .nursery-photo img { height: clamp(19rem, 36vw, 29rem); object-position: center 35%; border-radius: 6px; }
+    .nursery-photo figcaption { margin-top: .55rem; font-size: .85rem; color: #3f5046; }
+    .nursery h2 { font-size: clamp(2rem, 4vw, 3.7rem); line-height: 1.08; margin-bottom: 1rem; }
+    .nursery p { margin-bottom: 1.5rem; }
+    @media (max-width: 768px) {
+      .nursery-grid { grid-template-columns: 1fr; }
+      .nursery-grid > div { grid-row: 1; }
+    }
   </style>
 </head>
 <body>
@@ -507,7 +524,7 @@
         <ul>
           <li><a href="#solucoes">Viveiro e Plantio</a></li>
           <li><a href="#variedades">Variedades</a></li>
-          <li><a href="#diferenciais">Qualidade</a></li>
+          <li><a href="#viveiro">Qualidade</a></li>
           <li><a href="#contato">Orçamento</a></li>
         </ul>
       </nav>
@@ -521,26 +538,20 @@
       <div class="container hero-grid">
         <div>
           <span class="pill">Mogi Mirim - SP e Região</span>
-          <h1>Alta produtividade começa na muda e se consolida no plantio.</h1>
+          <h1>Mudas de cana-de-açúcar e plantio em Mogi Mirim</h1>
           <p>
             A <strong>Brasplant</strong> integra viveiro de mudas de cana-de-açúcar com rigor
             fitossanitário e equipes especializadas em plantio agrícola para usinas e fornecedores.
           </p>
           <div class="hero-cta">
-            <a href="#contato" class="btn btn-gold">Solicitar Orçamento Técnico</a>
-            <a href="#solucoes" class="btn btn-outline">Conhecer Operação</a>
+            <a href="#contato" class="btn btn-gold">Pedir orçamento</a>
+            <a href="#solucoes" class="btn btn-outline">Ver soluções</a>
           </div>
         </div>
 
-        <div class="hero-panel">
-          <h2>Padrão Técnico Brasplant</h2>
-          <ul class="check-list">
-            <li>Mudas vigorosas com rastreabilidade e sanidade garantida</li>
-            <li>Atendimento a plantio comercial, viveiros e sistema Meiosi</li>
-            <li>Frentes de plantio dimensionadas para cumprir janelas de safra</li>
-            <li>Logística estratégica a partir de Mogi Mirim - SP</li>
-          </ul>
-        </div>
+        <figure class="hero-photo">
+          <img src="brasplant-viveiro.jpg" alt="Bancadas de mudas de cana sob a estrutura do viveiro Brasplant" width="960" height="1280" fetchpriority="high">
+        </figure>
       </div>
     </section>
 
@@ -607,6 +618,20 @@
       </div>
     </section>
 
+    <section id="viveiro" class="nursery">
+      <div class="container nursery-grid">
+        <figure class="nursery-photo">
+          <img src="brasplant-dono-no-viveiro.jpg" alt="Proprietário da Brasplant entre as bancadas de mudas" width="960" height="1280" loading="lazy">
+          <figcaption>Proprietário da Brasplant no viveiro em Mogi Mirim, SP.</figcaption>
+        </figure>
+        <div>
+          <h2>Conheça o viveiro da Brasplant</h2>
+          <p>Produzimos mudas pré-brotadas (MPB) de cana-de-açúcar em viveiro próprio. Fale com a equipe para consultar as variedades disponíveis e alinhar a entrega à sua janela de plantio.</p>
+          <a href="#contato" class="btn btn-primary">Consultar disponibilidade</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Variedades -->
     <section id="variedades">
       <div class="container">
@@ -614,8 +639,7 @@
           <span class="sec-tag">Portfólio Genético</span>
           <h2>Variedades Trabalhadas</h2>
           <p>
-            Trabalhamos com as principais cultivares recomendadas para o Centro-Sul
-            <em>(edite esta tabela conforme o estoque atual do viveiro)</em>.
+            Consulte nossa equipe para confirmar as cultivares disponíveis e os prazos de entrega.
           </p>
         </div>
 
