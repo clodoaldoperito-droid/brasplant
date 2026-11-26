@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Brasplant | Viveiro de Mudas (MPB) e Serviços Especializados de Plantio de Cana-de-Açúcar em Mogi Mirim - SP." />
+  <title>Brasplant | Viveiro de Mudas e Plantio de Cana-de-Açúcar — Mogi Mirim - SP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-escuro: #0f2e1f;
+      --verde-principal: #1b5e3a;
+      --verde-vibrante: #2ea44f;
+      --verde-suave: #e8f5ee;
+      --dourado: #d99b26;
+      --fundo: #f6f8f7;
+      --branco: #ffffff;
+      --texto: #16241d;
+      --texto-sec: #4b5e54;
+      --borda: #dce6e0;
+      --sombra-card: 0 12px 32px rgba(15, 46, 31, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--texto);
+      background-color: var(--branco);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 78px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--verde-principal), var(--verde-vibrante));
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--verde-escuro);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--verde-principal);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--texto);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--verde-vibrante); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--verde-principal);
+      color: var(--branco);
+    }
+
+    .btn-primary:hover {
+      background: var(--verde-escuro);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--dourado);
+      color: #131c17;
+    }
+
+    .btn-gold:hover {
+      background: #e5a935;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--branco);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #1f6b43 0%, var(--verde-escuro) 75%);
+      color: var(--branco);
+      padding: 96px 0 84px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(46, 164, 79, 0.22);
+      border: 1px solid rgba(46, 164, 79, 0.45);
+      color: #9ef0b8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #d6e6dd;
+      margin-bottom: 32px;
+      max-width: 600px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 28px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-panel h2 {
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+      color: #9ef0b8;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      font-size: 0.93rem;
+      color: #edf5f0;
+    }
+
+    .check-list li {
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #4ade80;
+      font-weight: 800;
+    }
+
+    /* Faixa de Indicadores */
+    .stats-bar {
+      background: var(--branco);
+      border-bottom: 1px solid var(--borda);
+      padding: 32px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.65rem;
+      color: var(--verde-principal);
+      font-weight: 800;
+    }
+
+    .stat-item span {
+      font-size: 0.86rem;
+      color: var(--texto-sec);
+      font-weight: 600;
+    }
+
+    /* Seções */
+    section { padding: 84px 0; }
+    .bg-soft { background: var(--fundo); }
+
+    .sec-header {
+      max-width: 680px;
+      margin-bottom: 48px;
+    }
+
+    .sec-tag {
+      color: var(--verde-vibrante);
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .sec-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      color: var(--verde-escuro);
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+    }
+
+    .sec-header p { color: var(--texto-sec); }
+
+    /* Cards Soluções */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: var(--sombra-card);
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: var(--verde-suave);
+      color: var(--verde-principal);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      color: var(--verde-escuro);
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: var(--texto-sec);
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    .feature-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.93rem;
+    }
+
+    .feature-card li {
+      padding-left: 22px;
+      position: relative;
+      font-weight: 500;
+    }
+
+    .feature-card li::before {
+      content: "•";
+      position: absolute;
+      left: 6px;
+      color: var(--verde-vibrante);
+      font-weight: 900;
+    }
+
+    /* Tabela de Variedades (Padrão Concorrentes) */
+    .table-wrap {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      overflow-x: auto;
+      box-shadow: var(--sombra-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    th {
+      background: var(--verde-escuro);
+      color: var(--branco);
+      padding: 16px 20px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafcfb; }
+
+    .tag-ciclo {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--verde-suave);
+      color: var(--verde-principal);
+    }
+
+    /* Contato */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+    }
+
+    .contact-box {
+      background: var(--verde-escuro);
+      color: var(--branco);
+      border-radius: 18px;
+      padding: 34px;
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+
+    .contact-box h3 { font-size: 1.4rem; }
+    .contact-box p { color: #cfe0d7; font-size: 0.95rem; }
+
+    .contact-detail strong {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      color: #8ce9a8;
+      letter-spacing: 0.6px;
+    }
+
+    .contact-detail span { font-size: 0.98rem; }
+
+    form {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: var(--sombra-card);
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--verde-escuro);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd7d0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--verde-vibrante);
+      border-color: transparent;
+    }
+
+    /* WhatsApp Flutuante */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25d366;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      z-index: 999;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover { transform: scale(1.04); }
+
+    footer {
+      background: #0a1f15;
+      color: #a3b8ad;
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-2, .contact-grid, .form-row { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#inicio" class="brand">
+        <div class="brand-icon">BP</div>
+        <div class="brand-text">
+          <strong>BRASPLANT</strong>
+          <span>Mogi Mirim • SP</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#solucoes">Viveiro e Plantio</a></li>
+          <li><a href="#variedades">Variedades</a></li>
+          <li><a href="#diferenciais">Qualidade</a></li>
+          <li><a href="#contato">Orçamento</a></li>
+        </ul>
+      </nav>
+      <a href="#contato" class="btn btn-primary">Cotar Safra</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Mogi Mirim - SP e Região</span>
+          <h1>Alta produtividade começa na muda e se consolida no plantio.</h1>
+          <p>
+            A <strong>Brasplant</strong> integra viveiro de mudas de cana-de-açúcar com rigor
+            fitossanitário e equipes especializadas em plantio agrícola para usinas e fornecedores.
+          </p>
+          <div class="hero-cta">
+            <a href="#contato" class="btn btn-gold">Solicitar Orçamento Técnico</a>
+            <a href="#solucoes" class="btn btn-outline">Conhecer Operação</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <h2>Padrão Técnico Brasplant</h2>
+          <ul class="check-list">
+            <li>Mudas vigorosas com rastreabilidade e sanidade garantida</li>
+            <li>Atendimento a plantio comercial, viveiros e sistema Meiosi</li>
+            <li>Frentes de plantio dimensionadas para cumprir janelas de safra</li>
+            <li>Logística estratégica a partir de Mogi Mirim - SP</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Indicadores -->
+    <div class="stats-bar">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <strong>Mogi Mirim</strong>
+          <span>Base Operacional em SP</span>
+        </div>
+        <div class="stat-item">
+          <strong>100%</strong>
+          <span>Foco em Sanidade e Vigor</span>
+        </div>
+        <div class="stat-item">
+          <strong>Meiosi & Convencional</strong>
+          <span>Modalidades de Plantio</span>
+        </div>
+        <div class="stat-item">
+          <strong>Safra & Entressafra</strong>
+          <span>Planejamento Sob Medida</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soluções -->
+    <section id="solucoes" class="bg-soft">
+      <div class="container">
+        <div class="sec-header">
+          <span class="sec-tag">Nossas Frentes</span>
+          <h2>Viveiro de Mudas e Serviços de Plantio</h2>
+          <p>Soluções integradas para reduzir falhas de brotação e elevar a longevidade do canavial.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="feature-card">
+            <span class="card-badge">Viveiro Próprio</span>
+            <h3>Produção e Fornecimento de Mudas</h3>
+            <p>
+              Mudas produzidas sob rígido controle nutricional e fitossanitário para garantir
+              arranque inicial uniforme e livre de pragas e doenças.
+            </p>
+            <ul>
+              <li>Mudas Pré-Brotadas (MPB) e mudas selecionadas para viveiro</li>
+              <li>Sistema radicular desenvolvido para alto índice de pegamento</li>
+              <li>Programação de entrega sincronizada com o preparo de solo</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <span class="card-badge">Operação de Campo</span>
+            <h3>Serviços de Plantio de Cana-de-Açúcar</h3>
+            <p>
+              Execução técnica do plantio com controle de distribuição de gemas, profundidade
+              de sulcação e cobertura uniforme.
+            </p>
+            <ul>
+              <li>Plantio semimecanizado e suporte à implantação de Meiosi</li>
+              <li>Frentes de trabalho treinadas com supervisão técnica em campo</li>
+              <li>Atendimento ágil em Mogi Mirim e municípios da região</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Variedades -->
+    <section id="variedades">
+      <div class="container">
+        <div class="sec-header">
+          <span class="sec-tag">Portfólio Genético</span>
+          <h2>Variedades Trabalhadas</h2>
+          <p>
+            Trabalhamos com as principais cultivares recomendadas para o Centro-Sul
+            <em>(edite esta tabela conforme o estoque atual do viveiro)</em>.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cultivar / Variedade</th>
+                <th>Perfil de Maturação</th>
+                <th>Ambiente de Produção</th>
+                <th>Principais Características</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Linha CTC (Ex: CTC4 / CTC9001)</strong></td>
+                <td><span class="tag-ciclo">Precoce / Médio</span></td>
+                <td>Ambientes A a D</td>
+                <td>Alta produtividade agrícola, excelente brotação de soqueira e teor de sacarose.</td>
+              </tr>
+              <tr>
+                <td><strong>Linha RB (Ex: RB966928 / RB867515)</strong></td>
+                <td><span class="tag-ciclo">Precoce / Médio-Tardio</span></td>
+                <td>Ambientes B a E</td>
+                <td>Rusticidade, ótima adaptação a diferentes tipos de solo e estabilidade.</td>
+              </tr>
+              <tr>
+                <td><strong>Linha IAC (Ex: IACSP95-5094)</strong></td>
+                <td><span class="tag-ciclo">Médio / Tardio</span></td>
+                <td>Ambientes A a C</td>
+                <td>Alto potencial produtivo, ótimo perfilhamento e sanidade foliar.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="bg-soft">
+      <div class="container">
+        <div class="sec-header">
+          <span class="sec-tag">Atendimento Comercial</span>
+          <h2>Fale com a equipe da Brasplant</h2>
+          <p>Envie os dados da sua área para receber uma proposta de fornecimento de mudas ou plantio.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Brasplant</h3>
+            <p>Viveiro de Mudas e Plantio de Cana-de-Açúcar em Mogi Mirim - SP.</p>
+
+            <div class="contact-detail">
+              <strong>Localização</strong>
+              <span>Mogi Mirim - São Paulo</span>
+            </div>
+            <div class="contact-detail">
+              <strong>Telefone / WhatsApp</strong>
+              <span>(19) 99250-4494</span>
+            </div>
+            <div class="contact-detail">
+              <strong>E-mail Comercial</strong>
+              <span>contato@brasplant.com.br</span>
+            </div>
+          </div>
+
+          <form id="cotacao-form">
+            <div class="form-row">
+              <div>
+                <label for="nome">Nome / Fazenda / Usina</label>
+                <input type="text" id="nome" required placeholder="Ex: Fazenda Santa Maria" />
+              </div>
+              <div>
+                <label for="telefone">WhatsApp para Contato</label>
+                <input type="tel" id="telefone" required placeholder="(DDD) 00000-0000" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="cidade">Município da Área</label>
+                <input type="text" id="cidade" required placeholder="Ex: Mogi Mirim - SP" />
+              </div>
+              <div>
+                <label for="area">Área Estimada (Hectares)</label>
+                <input type="text" id="area" placeholder="Ex: 50 ha" />
+              </div>
+            </div>
+
+            <div>
+              <label for="tipo">Serviço Desejado</label>
+              <select id="tipo">
+                <option value="Mudas + Plantio">Fornecimento de Mudas + Plantio</option>
+                <option value="Apenas Mudas">Aquisição de Mudas (Viveiro)</option>
+                <option value="Apenas Plantio">Prestação de Serviço de Plantio</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="obs">Observações (Variedade, época de plantio)</label>
+              <textarea id="obs" rows="3" placeholder="Descreva sua necessidade..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar Solicitação via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>BRASPLANT</strong> • Viveiro de Mudas e Plantio de Cana-de-Açúcar • Mogi Mirim - SP</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5519992504494?text=Olá!%20Gostaria%20de%20um%20orçamento%20da%20Brasplant." target="_blank" rel="noopener">
+    WhatsApp Comercial
+  </a>
+
+  <script>
+    // Envia os dados do formulário direto para o WhatsApp da Brasplant
+    document.getElementById("cotacao-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value;
+      const cidade = document.getElementById("cidade").value;
+      const area = document.getElementById("area").value || "Não informada";
+      const tipo = document.getElementById("tipo").value;
+      const obs = document.getElementById("obs").value;
+
+      const texto = `Olá, Brasplant! Gostaria de solicitar uma cotação:%0A` +
+        `*Cliente:* ${nome}%0A` +
+        `*Município:* ${cidade}%0A` +
+        `*Área:* ${area}%0A` +
+        `*Serviço:* ${tipo}%0A` +
+        `*Obs:* ${obs}`;
+
+      // Substitua o número abaixo pelo WhatsApp real da empresa
+      window.open(`https://wa.me/5519992504494?text=${texto}`, "_blank");
+    });
+  </script>
+</body>
+</html>
